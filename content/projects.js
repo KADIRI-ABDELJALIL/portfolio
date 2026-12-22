@@ -718,160 +718,77 @@ window.PROJECTS=[
   },
   {
     "id": "qualivision",
-    "status": "progress",
-    "cover": "assets/projects/qualivision/concepts/flyer.webp",
+    "status": "done",
+    "cover": "assets/projects/qualivision/defaut.jpg",
     "title": [
       "QualiVision AI",
       "QualiVision AI",
       "QualiVision AI"
     ],
     "tag": [
-      "Plateforme web de contrôle qualité par détection d'anomalies visuelles non supervisée.",
-      "Web platform for quality control using unsupervised visual anomaly detection.",
-      "منصة ويب لمراقبة الجودة عبر كشف الشذوذ البصري."
+      "Inspection visuelle industrielle assistée par IA",
+      "AI-assisted industrial visual inspection",
+      "الفحص البصري الصناعي بمساعدة الذكاء الاصطناعي"
+    ],
+    "note": [
+      "Projet d’équipe · ENSAM Casablanca · Décembre 2026",
+      "Team project · ENSAM Casablanca · December 2026",
+      "مشروع جماعي · المدرسة الوطنية العليا للفنون والمهن بالدار البيضاء · دجنبر 2026"
     ],
     "context": [
-      "Les défauts industriels sont rares et difficiles à annoter. QualiVision apprend sur des pièces saines et localise les défauts par une carte de chaleur. Le projet s'appuie sur des jeux de données publics (MVTec AD, VisA) et prévoit de comparer PatchCore, PaDiM et EfficientAD.",
-      "Industrial defects are rare and hard to annotate. QualiVision learns from healthy parts and locates defects with a heatmap. It relies on public datasets (MVTec AD, VisA) and plans to compare PatchCore, PaDiM and EfficientAD.",
-      "مشروع قيد التطوير لكشف العيوب الصناعية عبر التعلم من الصور السليمة ومقارنة PatchCore وPaDiM وEfficientAD."
-    ],
-    "detail": [
-      [
-        [
-          "Le problème",
-          "The problem"
-        ],
-        [
-          "En production, les pièces défectueuses sont rares : réunir une base d'images de défauts annotées est long et coûteux. Une approche non supervisée évite d'avoir à annoter chaque type de défaut.",
-          "In production, defective parts are rare: building an annotated defect image set is slow and costly. An unsupervised approach avoids annotating every defect type."
-        ]
-      ],
-      [
-        [
-          "L'approche",
-          "The approach"
-        ],
-        [
-          "Le modèle apprend à quoi ressemble une pièce saine. Face à une nouvelle image, il calcule un score d'anomalie et produit une carte de chaleur qui localise l'écart. Les jeux publics MVTec AD et VisA servent de base d'expérimentation ; PatchCore, PaDiM et EfficientAD sont prévus pour la comparaison.",
-          "The model learns what a healthy part looks like. For a new image, it computes an anomaly score and produces a heatmap locating the deviation. The public MVTec AD and VisA datasets are the experimentation base; PatchCore, PaDiM and EfficientAD are planned for comparison."
-        ]
-      ],
-      [
-        [
-          "La plateforme web",
-          "The web platform"
-        ],
-        [
-          "Une application Streamlit gère des lots d'inspection stockés dans une base SQLite. L'opérateur voit le score, le verdict et la carte de chaleur, puis agit sur le résultat. Les erreurs sont gérées côté interface.",
-          "A Streamlit application manages inspection batches stored in a SQLite database. The operator sees the score, verdict and heatmap, then acts on the result. Errors are handled in the interface."
-        ]
-      ],
-      [
-        [
-          "État actuel",
-          "Current status"
-        ],
-        [
-          "Le développement est en cours. Les résultats seront publiés après les tests.",
-          "Development is ongoing. Results will be published after testing.",
-          "التطوير مستمر وستنشر النتائج بعد الاختبارات."
-        ]
-      ]
+      "Un éclat sur le bord d’une bouteille peut passer inaperçu. QualiVision AI signale les pièces suspectes et indique à l’opérateur où regarder avant de prendre sa décision.",
+      "A chip on a bottle rim can be easy to miss. QualiVision AI flags suspicious parts and shows operators where to look before making a decision.",
+      "قد يصعب ملاحظة كسر صغير في حافة زجاجة. يلفت QualiVision AI انتباه المشغّل إلى القطع المشتبه بها ويحدّد موضع الفحص قبل اتخاذ القرار."
     ],
     "role": [
-      "Ma contribution (équipe de cinq) : interface Streamlit, module d'inférence, affichage du score, du verdict et de la carte de chaleur, actions de l'opérateur, gestion des erreurs.",
-      "My contribution (team of five): Streamlit interface, inference module, display of score, verdict and heatmap, operator actions, error handling."
+      "J’ai contribué à l’interface opérateur et à la visualisation des anomalies.",
+      "I helped build the operator interface and the defect visualization features.",
+      "ساهمت في تطوير واجهة المشغّل وعرض مواضع العيوب."
     ],
-    "arch": [
+    "feat": [
       [
-        "Images saines",
-        "Healthy images"
+        "Détection des anomalies visuelles",
+        "Visual anomaly detection",
+        "كشف العيوب البصرية"
       ],
       [
-        "Nouvelle image",
-        "New image"
+        "Localisation des zones à examiner",
+        "Highlighting areas for review",
+        "تحديد المناطق التي تستدعي الفحص"
       ],
       [
-        "Modèle IA",
-        "AI model"
-      ],
-      [
-        "Verdict + carte de chaleur",
-        "Verdict + heatmap"
-      ],
-      [
-        "Décision de l'opérateur",
-        "Operator decision"
+        "Historique des décisions par lot",
+        "Decision history by batch",
+        "تتبّع قرارات الفحص حسب الدفعة"
       ]
     ],
     "tech": [
-      "Python",
-      "Streamlit",
-      "SQLite",
-      "Anomalib",
-      "MVTec AD",
-      "VisA"
+      "Computer Vision",
+      "AI",
+      "Python"
     ],
-    "steps": [
+    "results": [
       [
-        "progress",
-        [
-          "Développement et intégration",
-          "Development and integration",
-          "التطوير والدمج"
-        ]
-      ],
-      [
-        "todo",
-        [
-          "Évaluation des modèles et résultats",
-          "Model evaluation and results",
-          "تقييم النماذج والنتائج"
-        ]
+        "Sur les images de test de MVTec AD, le prototype a détecté 391 pièces défectueuses sur 476, soit un rappel de 82,14 % sur cinq familles de produits.",
+        "On the MVTec AD test images, the prototype detected 391 of 476 defective parts, achieving 82.14% recall across five product categories.",
+        "اكتشف النموذج الأولي 391 قطعة معيبة من أصل 476 في صور اختبار MVTec AD، بنسبة استرجاع بلغت 82.14% عبر خمس فئات من المنتجات."
       ]
     ],
-    "results": [],
-    "note": [
-      "Projet en cours. Toutes les images de cette galerie sont des références ou maquettes temporaires, non des résultats de notre équipe.",
-      "Work in progress. All gallery images are temporary references or mockups, not results from our team.",
-      "مشروع قيد التطوير. جميع الصور مراجع أو نماذج مؤقتة وليست نتائج فريقنا."
-    ],
-    "links": {
-      "platform": "",
-      "github": "",
-      "demo": ""
-    },
     "images": [
       {
-        "src": "assets/projects/qualivision/concepts/flyer.webp",
+        "src": "assets/projects/qualivision/reference.jpg",
         "alt": [
-          "Visuel conceptuel — flyer",
-          "Concept image — flyer",
-          "صورة توضيحية مؤقتة"
+          "MVTec AD · Goulot conforme",
+          "MVTec AD · Intact bottle rim",
+          "MVTec AD · حافة زجاجة سليمة"
         ]
       },
       {
-        "src": "assets/projects/qualivision/concepts/bottle.webp",
+        "src": "assets/projects/qualivision/defaut.jpg",
         "alt": [
-          "Visuel conceptuel — bouchon",
-          "Concept image — bottle cap",
-          "صورة توضيحية مؤقتة"
-        ]
-      },
-      {
-        "src": "assets/projects/qualivision/concepts/interface.webp",
-        "alt": [
-          "Visuel conceptuel — exemple d’interface",
-          "Concept image — sample interface",
-          "صورة توضيحية مؤقتة"
-        ]
-      },
-      {
-        "src": "assets/projects/qualivision/concepts/anomaly-map.webp",
-        "alt": [
-          "Visuel conceptuel — localisation",
-          "Concept image — localization",
-          "صورة توضيحية مؤقتة"
+          "MVTec AD · Éclat sur le bord droit",
+          "MVTec AD · Chip on the right rim",
+          "MVTec AD · كسر في الحافة اليمنى"
         ]
       }
     ]
