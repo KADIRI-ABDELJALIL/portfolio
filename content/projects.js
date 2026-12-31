@@ -804,7 +804,7 @@ window.PROJECTS=[
 ;(() => {
   if (!Array.isArray(window.PROJECTS)) return;
   const t = (fr, en, ar) => [fr, en, ar];
-  const base = "assets/projects/qualivision/images/";
+  const base = "assets/projects/Qualivsion/";
   const images = [
     {src: base + "inspection-reelle.webp", alt: t("Capture réelle du prototype QualiVision AI : inspection de la bouteille, carte d’anomalie et décision opérateur.", "Actual QualiVision AI prototype screenshot: bottle inspection, anomaly map and operator decision.", "لقطة فعلية لنموذج QualiVision AI: فحص القنينة وخريطة الشذوذ وقرار المشغل.")},
     {src: base + "anomaly-map.webp", alt: t("Exemple illustratif : pièces normales et défectueuses, masques de référence et cartes d’anomalies.", "Illustrative example: normal and defective parts, reference masks and anomaly maps.", "مثال توضيحي: قطع سليمة ومعيبة وأقنعة مرجعية وخرائط الشذوذ.")},
