@@ -885,7 +885,7 @@ window.PROJECTS=[
   window.PROJECTS[i] = {
     ...ancien, ...projet,
     links: {...(ancien.links || {}), ...projet.links},
-    images: galerie.filter((m, j, all) => all.findIndex(x => x.src === m.src) === j)
+    images: images
   };
 })();
 
