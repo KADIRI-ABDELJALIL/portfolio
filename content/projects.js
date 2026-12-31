@@ -888,4 +888,29 @@ window.PROJECTS=[
     images: images
   };
 })();
+;(() => {
+  const projets = window.PROJECTS;
+  const id = "projet-industriel";
 
+  if (!Array.isArray(projets) || projets.some(p => p.id === id)) return;
+
+  projets.push({
+    id,
+    status: "progress",
+    title: [
+      "Nouveau projet industriel",
+      "New industrial project",
+      "مشروع صناعي جديد"
+    ],
+    tag: [
+      "Projet industriel en cours de développement.",
+      "Industrial project under development.",
+      "مشروع صناعي قيد التطوير."
+    ],
+    context: [
+      "Plus de détails prochainement.",
+      "More details coming soon.",
+      "المزيد من التفاصيل قريباً."
+    ]
+  });
+})();
