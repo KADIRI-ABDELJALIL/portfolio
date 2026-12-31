@@ -794,3 +794,98 @@ window.PROJECTS=[
     ]
   }
 ];
+
+
+
+
+// === Mise à jour QualiVision AI — décembre 2026 ===
+// À ajouter à la fin de content/projects.js (mise à jour avec les cinq visuels sélectionnés).
+// Remplace la fiche existante par son identifiant, ou l'ajoute si elle est absente.
+;(() => {
+  if (!Array.isArray(window.PROJECTS)) return;
+  const t = (fr, en, ar) => [fr, en, ar];
+  const base = "assets/projects/qualivision/images/";
+  const images = [
+    {src: base + "inspection-reelle.webp", alt: t("Capture réelle du prototype QualiVision AI : inspection de la bouteille, carte d’anomalie et décision opérateur.", "Actual QualiVision AI prototype screenshot: bottle inspection, anomaly map and operator decision.", "لقطة فعلية لنموذج QualiVision AI: فحص القنينة وخريطة الشذوذ وقرار المشغل.")},
+    {src: base + "anomaly-map.webp", alt: t("Exemple illustratif : pièces normales et défectueuses, masques de référence et cartes d’anomalies.", "Illustrative example: normal and defective parts, reference masks and anomaly maps.", "مثال توضيحي: قطع سليمة ومعيبة وأقنعة مرجعية وخرائط الشذوذ.")},
+    {src: base + "bottle.webp", alt: t("Visuel de référence : détection d’une anomalie sur un bouchon de bouteille.", "Reference illustration: anomaly detection on a bottle cap.", "صورة مرجعية توضح كشف شذوذ على غطاء قنينة.")},
+    {src: base + "interface.webp", alt: t("Interface de référence pour la détection visuelle de défauts (illustration, non capture de QualiVision AI).", "Reference interface for visual defect detection (illustration, not a QualiVision AI screenshot).", "واجهة مرجعية لكشف العيوب البصرية (صورة توضيحية، ليست لقطة من QualiVision AI).")},
+    {src: base + "flyer.webp", alt: t("Flyer conceptuel de QualiVision AI : maquette historique réalisée avant les résultats expérimentaux.", "Conceptual QualiVision AI flyer: historical design produced before the experimental results.", "ملصق تصوري لـ QualiVision AI: تصميم سابق للنتائج التجريبية.")}
+  ];
+  const projet = {
+    id: "qualivision",
+    title: "QualiVision AI",
+    tag: t("Inspection visuelle industrielle et détection non supervisée des anomalies", "Industrial visual inspection and unsupervised anomaly detection", "الفحص البصري الصناعي والكشف غير الخاضع للإشراف عن الشذوذ"),
+    status: "done",
+    note: t("Projet d’expertise en équipe · ENSAM Casablanca · Décembre 2026. Prototype académique : la qualification sur des lots de production indépendants reste à réaliser.", "Team engineering project · ENSAM Casablanca · December 2026. Academic prototype: qualification on independent production batches is still required.", "مشروع هندسي جماعي · ENSAM Casablanca · ديسمبر 2026. نموذج أولي أكاديمي يتطلب التحقق على دفعات إنتاج مستقلة."),
+    cover: base + "inspection-reelle.webp",
+    context: t("Les défauts visuels rares sont difficiles à apprendre avec un classificateur supervisé. QualiVision AI apprend l’apparence normale de pièces conformes, puis signale les écarts et localise les zones suspectes pour assister l’opérateur du contrôle qualité.", "Rare visual defects are difficult to learn with supervised classifiers. QualiVision AI learns the normal appearance of conforming parts, then flags deviations and localizes suspicious regions to support the quality inspector.", "يصعب تعلم العيوب البصرية النادرة باستخدام المصنفات الخاضعة للإشراف. يتعلم QualiVision AI المظهر الطبيعي للقطع المطابقة، ثم يكشف الانحرافات ويحدد المناطق المشبوهة لمساعدة مراقب الجودة."),
+    role: t("Ma contribution : interface opérateur et visualisation des anomalies (cartes de chaleur).", "My contribution: operator interface and anomaly visualization (heatmaps).", "مساهمتي: واجهة المشغل وعرض مناطق الشذوذ (الخرائط الحرارية)."),
+    detail: [
+      [t("Corpus et protocole", "Dataset and protocol", "البيانات والبروتوكول"), t("MVTec AD : 1 832 images de cinq familles (bouteilles, câbles, capsules, écrous, vis), dont 640 en test, et 476 masques de référence. Quinze expériences sur Tesla T4 avec Anomalib ; apprentissage sur images conformes et seuils calibrés sur un ensemble distinct.", "MVTec AD: 1,832 images from five categories (bottles, cables, capsules, metal nuts and screws), including 640 test images, and 476 reference masks. Fifteen experiments on Tesla T4 using Anomalib; learning from conforming images and threshold calibration on a separate set.", "MVTec AD: 1832 صورة لخمس فئات (قنينات وكابلات وكبسولات وصواميل وبراغي)، منها 640 للاختبار و476 قناعاً مرجعياً. 15 تجربة على Tesla T4 باستخدام Anomalib، مع التدريب على الصور المطابقة ومعايرة العتبات على مجموعة منفصلة.")],
+      [t("Benchmark et sélection", "Benchmark and selection", "المقارنة واختيار النموذج"), t("PatchCore, PaDiM et EfficientAD évalués sur les mêmes partitions. PatchCore est retenu avec 94,15 % de score composite macro (moyenne AUROC image, AUROC pixel et F1 image), devant PaDiM (87,65 %) et EfficientAD (86,69 %).", "PatchCore, PaDiM and EfficientAD evaluated on the same partitions. PatchCore is selected with a 94.15% macro composite score (mean image AUROC, pixel AUROC and image F1), ahead of PaDiM (87.65%) and EfficientAD (86.69%).", "تم تقييم PatchCore وPaDiM وEfficientAD على نفس تقسيمات البيانات. تم اختيار PatchCore بنتيجة مركبة 94.15% (متوسط AUROC للصورة والبكسل وF1 للصورة)، متقدماً على PaDiM (87.65%) وEfficientAD (86.69%).")],
+      [t("Prototype local et traçabilité", "Local prototype and traceability", "النموذج المحلي والتتبع"), t("Une interface web reliée à FastAPI, cinq modèles PatchCore via Anomalib/PyTorch et un historique SQLite. Les images, scores, seuils et décisions humaines sont associés aux lots ; export CSV. La démonstration HTTP fournie séparément est une simulation de traçabilité, sans inférence IA.", "A web interface connected to FastAPI, five PatchCore models via Anomalib/PyTorch and SQLite inspection history. Images, scores, thresholds and human decisions are linked to batches; CSV export. The separately supplied HTTP demo simulates traceability without AI inference.", "واجهة ويب مرتبطة بـ FastAPI وخمسة نماذج PatchCore عبر Anomalib/PyTorch وسجل SQLite. ترتبط الصور والدرجات والعتبات والقرارات البشرية بدفعات الإنتاج مع تصدير CSV. العرض التجريبي HTTP المنفصل يحاكي التتبع دون استدلال ذكاء اصطناعي.")]
+    ],
+    goals: [
+      t("Apprendre à reconnaître la normalité sans exemples de défauts à l’entraînement.", "Learn normality without defect examples during training.", "تعلم الحالة الطبيعية دون أمثلة للعيوب في التدريب."),
+      t("Détecter et localiser des anomalies inconnues ; comparer les performances de trois méthodes.", "Detect and localize unseen anomalies; compare three methods.", "كشف وتحديد الشذوذ غير المعروف ومقارنة ثلاث طرق."),
+      t("Assister la décision humaine et assurer la traçabilité des inspections.", "Support human decisions and inspection traceability.", "دعم القرار البشري وضمان تتبع عمليات الفحص.")
+    ],
+    feat: [
+      t("Score d’anomalie et seuil par catégorie ; carte de chaleur pour l’examen visuel.", "Anomaly score and category-specific threshold; heatmap for visual review.", "درجة شذوذ وعتبة لكل فئة وخريطة حرارية للمراجعة البصرية."),
+      t("Interface opérateur : image, produit, lot, poste, résultat et décision humaine.", "Operator interface: image, product, batch, station, result and human decision.", "واجهة المشغل: الصورة والمنتج والدفعة والمحطة والنتيجة والقرار البشري."),
+      t("Historique des inspections et export CSV.", "Inspection history and CSV export.", "سجل الفحوصات وتصدير CSV.")
+    ],
+    arch: [
+      t("Image de la pièce", "Part image", "صورة القطعة"),
+      t("Prétraitement", "Preprocessing", "المعالجة الأولية"),
+      "PatchCore / Anomalib",
+      t("Score + carte", "Score + map", "الدرجة والخريطة"),
+      t("Revue opérateur", "Operator review", "مراجعة المشغل"),
+      "SQLite / CSV"
+    ],
+    tech: ["Computer Vision", "Python", "PyTorch", "Anomalib", "PatchCore", "PaDiM", "EfficientAD", "MVTec AD", "FastAPI", "SQLite"],
+    steps: [
+      ["done", t("Audit, partitionnement et calibration du corpus.", "Dataset audit, partitioning and calibration.", "تدقيق البيانات وتقسيمها ومعايرتها.")],
+      ["done", t("Comparaison des trois modèles sur cinq familles.", "Comparison of three models on five categories.", "مقارنة ثلاثة نماذج على خمس فئات.")],
+      ["done", t("Prototype local et essais fonctionnels documentés.", "Local prototype and documented functional tests.", "النموذج المحلي والاختبارات الوظيفية الموثقة.")],
+      ["todo", t("Validation indépendante et qualification industrielle.", "Independent validation and industrial qualification.", "التحقق المستقل والتأهيل الصناعي.")]
+    ],
+    results: [
+      t("PatchCore : AUROC image 96,23 %, AUROC pixel 98,08 %, F1 image 88,16 % ; score composite macro 94,15 % (ce n’est pas une accuracy).", "PatchCore: image AUROC 96.23%, pixel AUROC 98.08%, image F1 88.16%; macro composite score 94.15% (not accuracy).", "PatchCore: AUROC للصورة 96.23% وللبكسل 98.08%، وF1 للصورة 88.16%؛ نتيجة مركبة 94.15% (ليست دقة التصنيف)."),
+      t("391 défauts détectés sur 476 : rappel global 82,14 %. 19 fausses alertes sur 164 pièces conformes (11,59 %).", "391 of 476 defects detected: overall recall 82.14%. 19 false alarms on 164 conforming parts (11.59%).", "تم كشف 391 من أصل 476 عيباً: استدعاء إجمالي 82.14%، و19 إنذاراً خاطئاً على 164 قطعة مطابقة (11.59%)."),
+      t("Limite : rappel de 44,54 % sur les vis ; contrôle humain et validation indépendante indispensables.", "Limitation: 44.54% recall on screws; human review and independent validation remain essential.", "الحدود: استدعاء 44.54% للبراغي؛ المراجعة البشرية والتحقق المستقل ضروريان."),
+      t("Essai fonctionnel sur une bouteille suspecte : 176,99 ms d’inférence observés sur un essai isolé, sans garantie de cadence industrielle.", "Functional test on a suspicious bottle: 176.99 ms observed inference time in one isolated test, not an industrial throughput guarantee.", "اختبار وظيفي لقنينة مشبوهة: زمن استدلال 176.99 مللي ثانية في اختبار منفرد، دون ضمان سرعة الإنتاج الصناعي.")
+    ],
+    planned: [
+      t("Validation sur lots indépendants", "Independent batch validation", "التحقق على دفعات مستقلة"),
+      t("Recalibration des vis", "Screw threshold recalibration", "إعادة معايرة عتبة البراغي"),
+      t("Qualification de la latence cible", "Target latency qualification", "تأهيل زمن الاستجابة المستهدف")
+    ],
+    links: {github:"https://github.com/krhazoua/QualiVision-AI"},
+    images
+  };
+  const i = window.PROJECTS.findIndex(p => p.id === projet.id);
+  if (i < 0) {
+    window.PROJECTS.unshift(projet);
+    return;
+  }
+  const ancien = window.PROJECTS[i];
+  // Conserve les autres propriétés, liens et images existants ; évite les doublons.
+  // Les cinq images sélectionnées remplacent les deux graphiques proposés auparavant
+  // dans la galerie ; les autres images déjà présentes sont conservées.
+  const selectedNames = new Set(images.map(m => m.src.split("/").pop()));
+  const oldProposals = new Set(["benchmark-modeles.webp", "rappel-par-famille.webp"]);
+  const previous = (Array.isArray(ancien.images) ? ancien.images : []).filter(m => {
+    if (!m || typeof m.src !== "string") return false;
+    const name = m.src.split("/").pop();
+    return !selectedNames.has(name) && !oldProposals.has(name);
+  });
+  const galerie = [...images, ...previous];
+  window.PROJECTS[i] = {
+    ...ancien, ...projet,
+    links: {...(ancien.links || {}), ...projet.links},
+    images: galerie.filter((m, j, all) => all.findIndex(x => x.src === m.src) === j)
+  };
+})();
+
