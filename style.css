@@ -391,3 +391,37 @@ ul.l{padding-left:1.2rem}ul.l li{margin:.4rem 0}ul.l li::marker{color:var(--c)}
 .domain-motion.is-paused .domain-caret { animation:none; opacity:0; }
 @media(max-width:480px) { .domain-motion {min-height:4.35em;} }
 @media(prefers-reduced-motion:reduce) { .domain-motion {min-height:0;} }
+
+/* AK Connected Engineering — identité visuelle */
+header .ak-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  flex: 0 0 auto;
+  min-width: 0;
+  text-decoration: none;
+  color: var(--tx);
+}
+header .ak-brand img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  object-fit: contain;
+  transition: transform .2s ease;
+}
+header .ak-brand:hover img { transform: translateY(-1px); }
+header .ak-brand:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; border-radius: 8px; }
+.ak-brand-text {
+  display: none;
+  flex-direction: column;
+  font-family: inherit;
+  line-height: 1.2;
+  align-items: flex-start;
+  text-align: left;
+  white-space: nowrap;
+}
+.ak-brand-text strong { font-size: .84rem; font-weight: 700; letter-spacing: -.02em; }
+.ak-brand-text small { color: var(--mut); font-size: .73rem; font-weight: 600; }
+@media (min-width: 1280px) { .ak-brand-text { display: flex; } }
+@media (prefers-reduced-motion: reduce) { header .ak-brand img { transition: none; } header .ak-brand:hover img { transform: none; } }
