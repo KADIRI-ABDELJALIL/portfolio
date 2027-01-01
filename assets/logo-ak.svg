@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="AK Connected Engineering">
+  <title>AK Connected Engineering</title>
+  <rect x="1" y="1" width="94" height="94" rx="21" fill="#0a1728" stroke="#30475c" stroke-width="2"/>
+  <path d="M79 36V28L48 10 17 28V68L48 86 79 68V58" fill="none" stroke="#54c7e8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="79" cy="36" r="3.6" fill="#54c7e8"/>
+  <circle cx="79" cy="58" r="3.6" fill="#51d9ae"/>
+  <path d="M25 65 38 31 51 65M30 53H46" fill="none" stroke="#eaf7ff" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M58 31V65M58 48 72 32M58 48 72 64" fill="none" stroke="#54c7e8" stroke-width="5.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,1 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#060d1f"/><text x="32" y="40" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="20" fill="#22d3ee">&lt;AK/&gt;</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="AK Connected Engineering">
+  <title>AK Connected Engineering</title>
+  <rect x="1" y="1" width="94" height="94" rx="21" fill="#0a1728" stroke="#54c7e8" stroke-width="2"/>
+  <path d="M13 69 29 27 45 69M19 54H39" fill="none" stroke="#eaf7ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M55 27V69M55 48 78 27M55 48 78 69" fill="none" stroke="#54c7e8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
