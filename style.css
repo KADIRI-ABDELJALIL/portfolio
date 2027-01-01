@@ -190,4 +190,62 @@ ul.l{padding-left:1.2rem}ul.l li{margin:.4rem 0}ul.l li::marker{color:var(--c)}
         grid-template-columns: 1fr;
     }
 }
+.specialization-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
 
+.specialization-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 1.4rem;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.specialization-card svg {
+  width: 30px;
+  height: 30px;
+  color: var(--c);
+}
+
+.specialization-card h3 {
+  color: var(--tx);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.specialization-card p {
+  color: var(--mut);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.specialization-card:hover {
+  border-color: var(--c);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 650px) {
+  .specialization-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .specialization-card {
+    transition: none;
+  }
+
+  .specialization-card:hover {
+    transform: none;
+  }
+}
