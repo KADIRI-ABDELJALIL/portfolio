@@ -71,7 +71,46 @@ prev:["← Précédent","← Previous"],next:["Suivant →","Next →"],nf:["Pro
 done:["Terminé","Done"],progress:["En cours","In progress"],todo:["À faire","To do"],demoS:["Prototype en ligne","Live prototype"],tbc:["État à confirmer","Status to be confirmed"]
 };
 Object.keys(UI).forEach((k,i)=>UI[k].push(["الرئيسية", "المشاريع", "تواصل", "عرض المشاريع", "سيرتي الذاتية", "السيرة الذاتية قريباً", "مجالات الاهتمام", "جميع المشاريع", "الإنجازات", "الملف الشخصي", "المهارات التقنية", "اكتشف المشروع ←", "جميع المشاريع", "المشاريع", "مكتملة", "قيد التطوير", "السياق والإشكالية", "الوصف المفصل", "الأهداف", "الوظائف", "البنية التقنية", "التقنيات", "مراحل الإنجاز", "النتائج", "القياسات المخطط لها", "لا توجد نتائج منشورة بعد.", "الصور", "إضافة صورة إلى", "فتح المنصة ↗", "الشيفرة على GitHub ↗", "عرض توضيحي ↗", "السابق", "التالي", "المشروع غير موجود.", "مكتمل", "قيد التطوير", "مخطط", "نموذج على الإنترنت", "الحالة غير مؤكدة"][i]));
-const U=k=>L(UI[k]);const stl=s=>U(s==="demo"?"demoS":s);
+UI.ints = [
+  "Domaines de spécialisation",
+  "Areas of specialization",
+  "مجالات التخصص"
+];
+
+S.interests = [
+  [
+    "Automatisation et contrôle-commande",
+    "Industrial automation and control",
+    "الأتمتة والتحكم الصناعي"
+  ],
+  [
+    "Digitalisation industrielle",
+    "Industrial digitalization",
+    "الرقمنة الصناعية"
+  ],
+  [
+    "IoT industriel et réseaux de communication",
+    "Industrial IoT and communication networks",
+    "إنترنت الأشياء الصناعي وشبكات الاتصال"
+  ],
+  [
+    "Systèmes embarqués et Edge Computing",
+    "Embedded systems and Edge Computing",
+    "الأنظمة المدمجة والحوسبة الطرفية"
+  ],
+  [
+    "Intelligence artificielle appliquée à l’industrie",
+    "Artificial intelligence for industry",
+    "الذكاء الاصطناعي المطبق في الصناعة"
+  ],
+  [
+    "Maintenance prédictive et optimisation des systèmes",
+    "Predictive maintenance and system optimization",
+    "الصيانة التنبؤية وتحسين الأنظمة"
+  ]
+];
+
+const U=k=>L(UI[k]);;const stl=s=>U(s==="demo"?"demoS":s);
 const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const btn=(h,t,c="")=>h?`<a class="b ${c}" href="${e(h)}" target="${h.startsWith("http")?"_blank":"_self"}" rel="noopener">${t}</a>`:"";
 const chips=a=>`<div class="chips">${a.map(x=>`<span class="chip">${e(Array.isArray(x)?L(x):x)}</span>`).join("")}</div>`;
