@@ -1,29 +1,60 @@
-AK ENGINEERING PORTFOLIO — V1
-=============================
-Ce dossier est une adaptation du dépôt original fourni, avec les mêmes pages HTML, le logo <AK/>, la palette, les particules, les animations et le moteur de fiches projets.
+PORTFOLIO — MISE À JOUR JANVIER 2027
+==================================
 
-UTILISATION
-- Extraire le ZIP ; ouvrir index.html dans un navigateur moderne, ou utiliser un serveur local (python -m http.server 8000).
-- Pour GitHub Pages : remplacer les fichiers correspondants à la racine du dépôt (conserver les dossiers assets et content), puis vérifier le site publié. Le site public n'a pas été modifié par ChatGPT.
-- Modifier content/site.js pour le profil et les compétences ; content/projects.js pour les fiches ; content/extra.js pour les parcours, certificats, contact et autres sections.
+Cette mise à jour concerne l’interface du portfolio existant (GitHub Pages).
+Elle ne remplace pas les données de tes projets ni les fichiers médias.
 
-POINTS À FINALISER / VÉRIFIER AVANT PUBLICATION
-- Le sélecteur FR/EN/AR et la direction RTL sont opérationnels ; certains anciens paragraphes détaillés et légendes restent en français en mode arabe.
-- Adresse e-mail alignée sur le CV fourni (.ma au lieu de .com dans l'ancien site) : confirmer qu'elle reçoit les messages.
-- Les logos FSO/OCP non récupérables dans cet environnement sont remplacés par des sigles neutres ; les logos des outils ne sont pas tous disponibles. Ajouter les fichiers officiels lorsque disponibles.
-- Certificat SNEE : image publique avec numéro étudiant masqué. Les PDF originaux des attestations ne sont pas distribués dans le dépôt. Le CV reste téléchargeable et comporte les coordonnées indiquées dans le CV fourni.
-- La vidéo de présentation CCPS est hébergée sur le site source ; la lecture externe n'a pas été vérifiée. Les vidéos locales sont des benchmarks intermédiaires, pas une démonstration finale.
-- Les images QualiVision sont explicitement conceptuelles ; les remplacer par les résultats réels. Le certificat Simulink n'a pas été fourni ; aucune vignette n'a été inventée.
-- Certaines anciennes illustrations de projet ne sont pas reprises dans les galeries publiques, afin d'éviter les mentions d'encadrement et les chiffres fictifs non identifiés. Un flyer CCPS distinct n'était pas disponible dans le lot de médias.
+1. Sauvegarde les 5 fichiers actuels de ton dépôt GitHub.
+   Si tu as fait d'autres modifications de code depuis la dernière version
+   transmise, compare-les avant de remplacer les fichiers.
 
-VALIDATION
-MISE À JOUR FINALE
-- Menu centré, favicon AK, contacts classiques sans formulaire.
-- Neuf illustrations vectorielles conceptuelles originales, diaporama toutes les 5 secondes avec pause, flèches, points et gestes tactiles.
-- Vérification de syntaxe et intégrité du ZIP ; test de navigation réel à réaliser après publication.
+2. Décompresse cette archive. Dans ton dépôt "portfolio", remplace uniquement
+   les cinq fichiers à la racine :
+      index.html
+      projects.html
+      project.html
+      script.js
+      style.css
+   Tu peux utiliser Add file > Upload files sur GitHub et confirmer
+   les modifications avec Commit changes.
 
-Dernière mise à jour : correctifs de style, icône GitHub et liens externes des logos FSO/OCP intégrés. Les illustrations du diaporama restent vectorielles ; les visuels photoréalistes ne sont pas encore intégrés.
+   NE REMPLACE PAS content/site.js ni content/projects.js.
+   NE SUPPRIME PAS le dossier assets.
+   Ne téléverse pas ce fichier LISEZ-MOI.txt si tu ne le souhaites pas.
 
-Dernière mise à jour : 9 illustrations IA WebP avec descriptions FR/EN/AR. Aucun fichier vidéo local. Dossier assets/projects/edge-ai/videos/ réservé aux futures vidéos. Les liens des logos FSO et OCP et de la vidéo CCPS restent externes.
+3. Une fois GitHub Pages redeployé, ouvre :
+   https://kadiri-abdeljalil.github.io/portfolio/index.html
+   Si nécessaire, recharge avec Ctrl + F5.
 
-Mise à jour : diaporama compact image et texte côte à côte sur ordinateur, défilement 8 secondes, accents colorés par domaine et organisme, logos plus petits et lecteur CCPS compact. Aucun fichier vidéo local.
+AMÉLIORATIONS
+-------------
+- Accueil plus direct, profil professionnel, accès au CV.
+- Défilement animé des six domaines techniques à l’accueil, avec pause.
+- Démarche d’ingénierie interactive en cinq étapes, avec exemples de projets.
+- Compétences transversales : gestion de projet, travail en équipe,
+  communication technique et veille technologique.
+- Aucun message de recherche de stage PFE dans le portfolio.
+- Six domaines de spécialisation avec icônes et mots-clés.
+- Trois projets mis en avant : CCPS Lab Assistant, QualiVision AI et
+  IoT industriel LoRaWAN + Edge AI.
+- Tous les projets restent accessibles, et le compteur est calculé
+  à partir de content/projects.js. Les projets dont le statut est
+  "progress" sont aussi affichés dans un encadré sur l'accueil.
+- Suppression de la grille technique redondante et du bandeau de mots-clés.
+- Carrousel d'expertises arrêté par défaut, lecture et navigation à la demande.
+- Outils complémentaires, parcours, certifications et langues conservés
+  selon la dernière version de script.js fournie.
+- Thème clair/sombre, FR/EN/AR et mise en page responsive préservés.
+- Métadonnées de partage et titres des pages.
+
+VALIDATION ET LIMITES
+---------------------
+Syntaxe JavaScript vérifiée. 60 cas de génération des pages testés avec
+des données d'essai (FR/EN/AR, clair/sombre, animation réduite, liste des projets, nombres
+de projets, rotation des domaines, pause/reprise, étapes interactives
+de la démarche et navigation du diaporama). Le contenu d'essai
+n'est pas inclus. Le rendu visuel complet n'a pas été vérifié dans un
+navigateur, dont le binaire est indisponible dans cet environnement.
+Les données et images du dépôt public actuel n'ont pas été récupérées
+dans cette version : leurs chemins doivent rester corrects.
+Le site n'est pas publié automatiquement.
