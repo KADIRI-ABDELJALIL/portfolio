@@ -129,12 +129,67 @@ const foot=()=>`<footer><div class="w">© ${new Date().getFullYear()} ${S.name} 
 const social=()=>`<div class="row">${btn("mailto:"+S.email,S.email,"f")}${btn(S.links.linkedin,"LinkedIn")}${btn(S.links.github,"GitHub")}${S.links.cv?btn(S.links.cv,U("cv")):`<span class="b d">${U("cvSoon")}</span>`}</div>`;
 const techs=()=>[...new Set([...P.flatMap(p=>p.tech||[]),...S.skills.flatMap(g=>g.i)])];
 
+function specializations() {
+  const cards = [
+    [
+      ["Automatisation et contrôle-commande", "Industrial automation and control", "الأتمتة والتحكم الصناعي"],
+      "PLC, Ladder, GRAFCET, HMI",
+      "M3 4h18v16H3z M6 7h12v5H6z M6 16h2m3 0h2m3 0h2"
+    ],
+    [
+      ["Digitalisation industrielle", "Industrial digitalization", "الرقمنة الصناعية"],
+      ["MES, ERP, SCADA, Industrie 4.0", "MES, ERP, SCADA, Industry 4.0", "MES, ERP, SCADA, Industry 4.0"],
+      "M3 21V4h4v10l5-4v4l5-4v4h4v7z M7 17h1m4 0h1m4 0h1"
+    ],
+    [
+      ["IoT industriel et réseaux de communication", "Industrial IoT and communication networks", "إنترنت الأشياء الصناعي وشبكات الاتصال"],
+      "LoRaWAN, MQTT, Zigbee, CAN Bus",
+      "M10 3h4v4h-4z M3 17h4v4H3z M17 17h4v4h-4z M12 7v5H5v5m7-5h7v5"
+    ],
+    [
+      ["Systèmes embarqués et Edge Computing", "Embedded systems and Edge Computing", "الأنظمة المدمجة والحوسبة الطرفية"],
+      "ESP32, Raspberry Pi, I²C, UART",
+      "M6 6h12v12H6z M9 9h6v6H9z M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"
+    ],
+    [
+      ["Intelligence artificielle appliquée à l’industrie", "Artificial intelligence for industry", "الذكاء الاصطناعي المطبق في الصناعة"],
+      "Edge AI, Computer Vision, LLM, RAG, TinyML",
+      "M12 5a3 3 0 0 0-5-2l-1 3a4 4 0 0 0-3 6 4 4 0 0 0 3 6 3 3 0 0 0 6 1V5zm0 0a3 3 0 0 1 5-2l1 3a4 4 0 0 1 3 6 4 4 0 0 1-3 6 3 3 0 0 1-6 1M6 6h3m6 0h3m-12 12h3m6 0h3"
+    ],
+    [
+      ["Maintenance prédictive et optimisation des systèmes", "Predictive maintenance and system optimization", "الصيانة التنبؤية وتحسين الأنظمة"],
+      ["Machine Learning, détection d’anomalies, benchmark", "Machine Learning, anomaly detection, benchmarking", "تعلم الآلة، كشف الشذوذ، تقييم الأداء"],
+      "M3 21h18M5 17v-4m4 4V9m4 8v-6m4 6V5M4 10l5-5 4 2 7-5m-4 0h4v4"
+    ]
+  ];
+
+  return `<section id="specializations">
+    <div class="w rv">
+      <span class="k">${U("about")}</span>
+      <h2>${L(["Domaines de spécialisation", "Areas of specialization", "مجالات التخصص"])}</h2>
+      <div class="specialization-grid">
+        ${cards.map(([title, subtitle, icon]) => `
+          <article class="specialization-card">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+              <path d="${icon}"/>
+            </svg>
+            <h3>${e(L(title))}</h3>
+            <p>${e(L(subtitle))}</p>
+          </article>
+        `).join("")}
+      </div>
+    </div>
+  </section>`;
+}
 function home(){const n=s=>P.filter(p=>p.status===s).length,t=techs().map(x=>`<span class="chip">${e(x)}</span>`).join("");
 return `<section class="hero"><canvas id="net"></canvas><div class="w hero-layout"><div class="hero-intro"><span class="k">ENSAM Casablanca · MSEI · SIC</span><h1>${S.name.split(" ")[0]} <span>${S.name.split(" ")[1]}</span></h1><div class="role" id="role"></div><p>${L(S.bio)}</p><div class="row">${btn("projects.html",U("see"),"f")}${btn("#contact",U("contact"))}</div></div><figure class="hero-portrait"><img src="assets/profile.png" alt="${e(S.name)}" width="1101" height="1376" fetchpriority="high" onerror="this.closest('.hero-portrait').hidden=true;this.closest('.hero-layout').classList.add('no-portrait')"></figure></div><div class="hint">↓</div></section>
 <section class="alt" style="padding:3rem 0"><div class="w"><div class="stats rv"><div><b data-n="${P.length}">0</b><span>${U("sP")}</span></div><div><b data-n="${n("done")+n("demo")}">0</b><span>${U("sD")}</span></div><div><b data-n="${n("progress")}">0</b><span>${U("sC")}</span></div></div><div class="mq"><div class="mt">${t}${t}</div></div></div></section>
 <section id="work"><div class="w"><span class="k">${U("feat")}</span><h2>${U("projects")}</h2><br><div class="sc rv" id="sc"></div></div></section>
 <section class="alt"><div class="w"><span class="k">${U("all")}</span><div class="grid">${P.map(card).join("")}</div></div></section>
-<section><div class="w rv"><span class="k">${U("about")}</span><h2>${U("ints")}</h2><div class="ints">${S.interests.map(x=>`<div>${L(x)}</div>`).join("")}</div></div></section>
+${specializations()}
 ${education()}${experience()}${expertise()}${certificates()}${languages()}${contact()}`}
 
 function projects(){const sts=[...new Set(P.map(p=>p.status))];
