@@ -283,6 +283,46 @@ function bindDomainRotation(){
   schedule(1300);
 }
 
+function engineeringVision(){
+  const flow = [
+    [tri("Infrastructure existante","Existing infrastructure","البنية التحتية القائمة"),
+     tri("Équipements, réseaux et systèmes industriels","Industrial equipment, networks and systems","المعدات والشبكات والأنظمة الصناعية"),
+     "M3 21V4h4v10l5-4v4l5-4v4h4v7z M7 17h1m4 0h1m4 0h1"],
+    [tri("Couche d’intelligence","Intelligence layer","طبقة ذكاء إضافية"),
+     tri("Intégration, connectivité et traitements intelligents","Integration, connectivity and intelligent processing","التكامل والاتصال والمعالجة الذكية"),
+     "M6 6h12v12H6z M9 9h6v6H9z M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"],
+    [tri("Amélioration continue","Continuous improvement","التحسين المستمر"),
+     tri("Performance, fiabilité et évolutivité","Performance, reliability and scalability","الأداء والموثوقية وقابلية التوسع"),
+     "M3 21h18M5 17v-4m4 4V9m4 8v-6m4 6V5M4 10l5-5 4 2 7-5m-4 0h4v4"]
+  ];
+  const principles = [
+    tri("Intégration","Integration","التكامل"),
+    tri("Interopérabilité","Interoperability","قابلية التشغيل البيني"),
+    tri("Optimisation","Optimization","التحسين"),
+    tri("Évolutivité","Scalability","قابلية التوسع"),
+    tri("Innovation","Innovation","الابتكار")
+  ];
+  return `<section id="engineering-vision" class="vision-section">
+    <div class="w rv">
+      <div class="vision-panel">
+        <h2>${tr("Ma vision de l’ingénierie","My engineering vision","رؤيتي للهندسة")}</h2>
+        <p class="vision-statement">${tr(
+          "Concevoir des solutions intelligentes, modulaires et évolutives, capables de s’intégrer aux infrastructures industrielles existantes afin d’en optimiser les performances, sans nécessiter leur remplacement complet.",
+          "Designing intelligent, modular and scalable solutions that integrate with existing industrial infrastructure to enhance system performance without requiring a complete redesign.",
+          "تصميم حلول ذكية ووحداتية وقابلة للتوسع، تندمج مع البنى التحتية الصناعية القائمة لتحسين أداء الأنظمة دون الحاجة إلى استبدالها بالكامل."
+        )}</p>
+        <ol class="vision-flow" aria-label="${tr("Principe d’intégration industrielle","Industrial integration approach","مبدأ التكامل الصناعي")}">
+          ${flow.map(([title,detail,icon])=>`<li class="vision-node">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icon}"/></svg>
+            <div><h3>${e(L(title))}</h3><p class="m">${e(L(detail))}</p></div>
+          </li>`).join("")}
+        </ol>
+        <div class="vision-principles">${principles.map(p=>`<span class="chip">${e(L(p))}</span>`).join("")}</div>
+      </div>
+    </div>
+  </section>`;
+}
+
 function home() {
   const n = status => P.filter(p => p.status === status).length;
   const selected = ["ccps", "qualivision", "lorawan"]
@@ -329,6 +369,7 @@ function home() {
       <div class="w"><div class="stats">${stats.map(([number, label]) => `<div><b>${number}</b><span>${e(label)}</span></div>`).join("")}</div></div>
     </section>
     ${specializations()}
+    ${engineeringVision()}
     ${engineeringMethod()}
     <section id="work" class="alt featured-section">
       <div class="w">
